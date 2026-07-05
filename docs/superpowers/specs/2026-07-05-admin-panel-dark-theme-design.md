@@ -28,7 +28,7 @@
 | `accent-bg` | rgba(34,197,94,.1) | accent 背景薄层 |
 | `danger` | #ef4444 | 危险 / 告警 |
 | `danger-bg` | rgba(239,68,68,.1) | 危险背景薄层 |
-| `success` | #22c55e | 在线 / 成功 |
+| `success` | #22c55e | 在线 / 成功（与 accent 同色） |
 | `warning` | #f59e0b | 警告 |
 | `warning-bg` | rgba(245,158,11,.1) | 警告背景薄层 |
 
@@ -49,9 +49,10 @@
 ## 4. 侧边栏
 
 - 背景 `#141414`，右侧边框 `rgba(255,255,255,.06)`
-- Logo 区域 52px，下边框分隔
+- Logo 区域 52px，下边框分隔，文字色 `#e5e5e5`
 - 每项 padding 8px 10px，圆角 4px
 - 活跃项：左侧 3px `accent` 指示条 + `accent-bg` 薄层背景
+  - 指示条通过 CSS 在 Menu 组件外套一层实现（因 Ant Design Menu 无原生 activeBar token）
 - 非活跃项：文字色 `text-disabled`（rgba(255,255,255,.4)）
 - 折叠态只显示 icon，tooltip 展示文字
 
@@ -82,9 +83,39 @@
 - 告警：`danger-bg` 背景 + `danger` 文字
 - 圆角 4px，padding 2px 8px
 
-## 9. 实施方式
+## 9. 深色主题补全
 
-使用 Ant Design ConfigProvider 的 `theme` 属性覆盖 token，**不动默认 Ant Design 组件逻辑**：
+### 9.1 Spin / Empty / Skeleton
+
+- Spin 指示器默认使用 `colorPrimary`（#22c55e），在深色底上可见。Spin tip 文字通过 `colorTextDescription` token 控制
+- Empty 默认图片（浅灰线稿 SVG）在深色背景上不可见 → 添加样式覆盖 `ant-empty-image` filter 或替换图片源
+- Skeleton 动画在深色下通过 `colorBgContainer` 继承背景色，默认行够用
+
+### 9.2 浏览器滚动条
+
+全深色页面中默认浅灰滚动条突兀，添加全局 CSS：
+
+```css
+::-webkit-scrollbar {
+  width: 6px; height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255,255,255,.12);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255,255,255,.2);
+}
+```
+
+## 10. 实施方式
+
+使用 Ant Design ConfigProvider 的 `theme` 属性覆盖 token，**不动默认 Ant Design 组件逻辑**。
+
+**注意事项：** 标注为 `// 此 token 在 Ant Design 5 中不存在，改用 CSS` 的项表明该 token 已被移除，通过额外 CSS 覆盖实现功能。
 
 ```tsx
 <ConfigProvider
@@ -99,7 +130,8 @@
       colorPrimary: '#22c55e',
       colorPrimaryHover: '#16a34a',
       colorTextBase: '#e5e5e5',
-      colorTextSecondary: 'rgba(255,255,255,.4)',
+      colorTextDescription: 'rgba(255,255,255,.4)',  // 代替 colorTextSecondary
+      colorTextDisabled: 'rgba(255,255,255,.2)',
       colorError: '#ef4444',
       colorWarning: '#f59e0b',
       colorSuccess: '#22c55e',
@@ -114,8 +146,7 @@
         itemColor: 'rgba(255,255,255,.4)',
         itemSelectedBg: 'rgba(34,197,94,.1)',
         itemSelectedColor: '#e5e5e5',
-        itemActiveBarWidth: 3,
-        itemActiveBarColor: '#22c55e',
+        // 左侧 3px 指示条用 CSS 实现（Ant Design 无 activeBar token）
         itemBorderRadius: 4,
         itemHeight: 40,
         collapsedWidth: 80,
@@ -128,8 +159,6 @@
         borderColor: 'rgba(255,255,255,.06)',
         cellPaddingBlock: 12,
         cellPaddingInline: 16,
-        headerBorderRadius: 0,
-        footerBg: 'transparent',
       },
       Card: {
         colorBgContainer: '#141414',
@@ -150,7 +179,6 @@
         defaultColor: '#e5e5e5',
         borderRadius: 6,
         controlHeight: 36,
-        paddingContentHorizontal: 16,
       },
       Input: {
         colorBgContainer: '#1a1a1a',
@@ -174,9 +202,6 @@
         borderRadius: 6,
         controlHeight: 36,
       },
-      Badge: {
-        dotSize: 8,
-      },
       Tag: {
         borderRadius: 4,
       },
@@ -193,46 +218,50 @@
       },
       Progress: {
         defaultColor: '#22c55e',
-        remainingColor: 'rgba(255,255,255,.06)',
+        railColor: 'rgba(255,255,255,.06)',  // 代替 remainingColor
         borderRadius: 4,
       },
       Steps: {
-        navArrowColor: '#22c55e',
-        descriptionMaxWidth: 200,
-        customIconSize: 28,
+        // Steps 使用 colorPrimary 继承 accent，无需额外 token
       },
     },
   }}
 >
 ```
 
-## 10. 页面标题区规范
+## 11. 页面标题区规范
 
 - 页面标题统一 h2，20px/500，文字色 `text-primary`
 - FilterBar（搜索/筛选/日期/重置）背景透明，组件继承全局 Input/Select/DatePicker token
 - 页面标题和筛选栏之间 margin 16px
 - 创建/新增等操作按钮在标题栏右侧（flex justify-between）
 
-## 11. 代码改动范围
+## 12. 代码改动范围
 
-**只需改 1 个文件：** `src/App.tsx` — 在 `ConfigProvider` 中增加 `theme` prop，使用 `darkAlgorithm` + 自定义 token 覆盖。
+### 需改文件（4 个）
 
-**不需要改的文件：**
-- 所有页面组件（`DeviceListPage`,`AlertListPage` 等）— 继承 ConfigProvider 主题
+| 文件 | 改动 |
+|------|------|
+| `src/App.tsx` | ConfigProvider 增加 `theme` prop（含 `darkAlgorithm` + 自定义 token + 组件覆盖） |
+| `src/AppLayout.css` | `.app-logo` 文字色 `#fff` → `#e5e5e5` |
+| `src/pages/Login/LoginPage.css` | 容器背景 `#f0f2f5` → `#0d0d0d` |
+| `src/App.css` | 添加 `::-webkit-scrollbar` 深色滚动条样式 + Empty 图片深色适配 |
+
+### 不需改的文件
+
+- 所有页面组件（`DeviceListPage`, `AlertListPage` 等）— 继承 ConfigProvider 主题
 - `AppLayout.tsx` — 侧边栏/顶栏已使用 Ant Design Layout 组件，通过 Layout token 控制
-- `App.css` — 全局样式只保留 `#root { min-height: 100vh }`
-- `AppLayout.css` — 侧边栏 logo 区域样式保留，调整文字色
 
-**额外 CSS 调整：** `AppLayout.css` 中 `.app-logo` 文字色改为 `#e5e5e5`。
+## 13. 验证标准
 
-## 12. 验证标准
-
-- [ ] 登录页自动继承深色风格
+- [ ] 登录页背景为 `#0d0d0d`，卡片深色
 - [ ] 侧边栏深色背景 + 翠绿指示条高亮
 - [ ] 所有表格深色背景 + 细边框
 - [ ] 统计卡片深色底 + 细边框
-- [ ] 输入框/下拉框深色底
-- [ ] 按钮风格一致
+- [ ] 输入框/下拉框深色底（#1a1a1a）
+- [ ] 按钮风格一致（Primary 翠绿，Default 透明底细边框）
 - [ ] 状态标签（在线/离线/告警）颜色正确
+- [ ] Spin 加载指示器可见，Empty 图片可辨识
+- [ ] 浏览器滚动条为深色
 - [ ] 所有页面视觉一致，无"白块"
 - [ ] TypeScript 编译无错误
