@@ -79,8 +79,15 @@ export async function request<T>(
     const body = await res.json();
 
     // 后端 writeAPISuccess 直接返回数据对象，没有 {code, data} 信封
+    // 格式如: {items: [...], traceId: "...", requestId: "..."} 或 {token: "...", traceId: "...", requestId: "..."}
     if (body.code === undefined) {
-        return body as T;
+        const { traceId, requestId, ...data } = body;
+        void traceId; void requestId; // 抑制 unused 警告
+        // 列表接口返回了 items 数组，直接提取
+        if (Array.isArray(data.items)) {
+            return data.items as T;
+        }
+        return data as T;
     }
 
     if (body.code !== 'SUCCESS') {
