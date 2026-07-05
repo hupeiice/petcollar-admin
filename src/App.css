@@ -13,3 +13,30 @@ body {
 #root {
   min-height: 100vh;
 }
+
+/* ===== 深色主题补全 ===== */
+
+/* 浏览器滚动条 */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, .12);
+    border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, .2);
+}
+
+/* Empty 深色适配（浅灰 SVG 线稿不可见 → 反色处理） */
+.ant-empty-img-simple,
+.ant-empty-img-default {
+    filter: invert(0.85);
+}
