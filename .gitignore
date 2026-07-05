@@ -2,3 +2,6 @@ node_modules
 dist
 *.local
 .env.local
+.npm_cache
+.vercel_cli_home
+.vercel_config
