@@ -3,9 +3,22 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    color: #fff;
+    color: #e5e5e5;
     font-size: 18px;
     font-weight: 600;
     white-space: nowrap;
     overflow: hidden;
+}
+
+/* 侧边栏 Menu 活跃项左侧指示条 */
+.ant-menu-item-selected::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 3px;
+    height: 20px;
+    background: #22c55e;
+    border-radius: 0 2px 2px 0;
 }
