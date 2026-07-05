@@ -1,0 +1,87 @@
+<h2>布局骨架对比</h2>
+<p class="subtitle">侧边栏和内容区的两种比例和视觉方案</p>
+
+<div class="split">
+  <div class="mockup" style="flex:1">
+    <div class="mockup-header">方案 1：窄侧边栏（220px → 80px 折叠）</div>
+    <div class="mockup-body" style="padding:0;display:flex;min-height:300px">
+      <div style="width:30%;background:linear-gradient(180deg,#1a1d29 0%,#141720 100%);color:#fff;padding:12px;font-size:11px">
+        <div style="height:40px;border-bottom:1px solid rgba(255,255,255,.08);margin-bottom:12px;display:flex;align-items:center;justify-content:center;font-weight:600">PetCollar</div>
+        <div style="padding:6px 10px;background:rgba(255,255,255,.06);border-radius:6px;margin-bottom:4px">📱 设备管理</div>
+        <div style="padding:6px 10px;border-radius:6px;margin-bottom:4px;color:rgba(255,255,255,.55)">🔔 告警管理</div>
+        <div style="padding:6px 10px;border-radius:6px;margin-bottom:4px;color:rgba(255,255,255,.55)">📍 围栏管理</div>
+        <div style="padding:6px 10px;border-radius:6px;margin-bottom:4px;color:rgba(255,255,255,.55)">📋 命令管理</div>
+        <div style="padding:6px 10px;border-radius:6px;margin-bottom:4px;color:rgba(255,255,255,.55)">🔄 OTA</div>
+      </div>
+      <div style="flex:1;background:#f5f6fa;padding:12px">
+        <div style="background:#fff;border-radius:8px;padding:12px;height:100%;border:1px solid #e8eaef">
+          <div style="display:flex;justify-content:space-between;margin-bottom:10px">
+            <div style="font-size:13px;font-weight:600;color:#1a1d29">设备列表</div>
+            <div style="background:#1890ff;color:#fff;border-radius:4px;padding:4px 12px;font-size:11px">+ 添加</div>
+          </div>
+          <div style="background:#f8f9fc;border-radius:4px;height:20px;margin-bottom:6px;width:100%"></div>
+          <div style="background:#f8f9fc;border-radius:4px;height:20px;margin-bottom:6px;width:85%"></div>
+          <div style="background:#f8f9fc;border-radius:4px;height:20px;margin-bottom:6px;width:70%"></div>
+        </div>
+      </div>
+    </div>
+    <div style="padding:8px 12px;background:#fafafa;font-size:11px;color:#666;border-top:1px solid #eee">
+      ✅ 折叠后只显示 icon，紧凑专业
+    </div>
+  </div>
+
+  <div class="mockup" style="flex:1">
+    <div class="mockup-header">方案 2：宽侧边栏（260px，展开+顶栏）</div>
+    <div class="mockup-body" style="padding:0;display:flex;flex-direction:column;min-height:300px">
+      <div style="height:36px;background:#fff;border-bottom:1px solid #e8eaef;display:flex;align-items:center;justify-content:flex-end;padding:0 12px">
+        <div style="width:24px;height:24px;border-radius:50%;background:#e8eaef"></div>
+      </div>
+      <div style="display:flex;flex:1">
+        <div style="width:40%;background:linear-gradient(180deg,#0f1923 0%,#0b1219 100%);color:#fff;padding:12px;font-size:11px">
+          <div style="height:32px;border-bottom:1px solid rgba(255,255,255,.06);margin-bottom:10px;font-weight:600;font-size:13px">PetCollar Admin</div>
+          <div style="padding:6px 10px;background:rgba(24,144,255,.15);border-radius:6px;margin-bottom:3px;border-left:3px solid #1890ff">📱 设备管理</div>
+          <div style="padding:6px 10px;border-radius:6px;margin-bottom:3px;color:rgba(255,255,255,.5)">🔔 告警管理</div>
+          <div style="padding:6px 10px;border-radius:6px;margin-bottom:3px;color:rgba(255,255,255,.5)">📍 围栏管理</div>
+          <div style="padding:6px 10px;border-radius:6px;margin-bottom:3px;color:rgba(255,255,255,.5)">📋...</div>
+        </div>
+        <div style="flex:1;background:#f0f2f5;padding:16px">
+          <div style="background:#fff;border-radius:10px;padding:16px;height:100%;border:1px solid #e8eaef;box-shadow:0 1px 3px rgba(0,0,0,.04)">
+            <div style="font-size:14px;font-weight:600;color:#1a1d29;margin-bottom:12px">设备管理</div>
+            <div style="display:flex;gap:8px;margin-bottom:12px">
+              <div style="flex:1;background:#f0f2f5;border-radius:6px;padding:12px;">
+                <div style="font-size:10px;color:#888">总数</div>
+                <div style="font-size:18px;font-weight:700;color:#1a1d29">128</div>
+              </div>
+              <div style="flex:1;background:#f0f2f5;border-radius:6px;padding:12px;">
+                <div style="font-size:10px;color:#888">在线</div>
+                <div style="font-size:18px;font-weight:700;color:#52c41a">96</div>
+              </div>
+            </div>
+            <div style="background:#f8f9fc;border-radius:6px;height:24px;margin-bottom:6px;width:100%"></div>
+            <div style="background:#f8f9fc;border-radius:6px;height:24px;margin-bottom:6px;width:90%"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div style="padding:8px 12px;background:#fafafa;font-size:11px;color:#666;border-top:1px solid #eee">
+      ✅ 带统计卡片，信息更丰富，适合大盘数据
+    </div>
+  </div>
+</div>
+
+<div class="options" style="margin-top:16px">
+  <div class="option" data-choice="narrow" onclick="toggleSelect(this)">
+    <div class="letter">1</div>
+    <div class="content">
+      <h3>方案 1：窄侧边栏</h3>
+      <p>220px，可折叠为 icon 模式，内容区最大化</p>
+    </div>
+  </div>
+  <div class="option" data-choice="wide" onclick="toggleSelect(this)">
+    <div class="letter">2</div>
+    <div class="content">
+      <h3>方案 2：宽侧边栏 + 统计卡片</h3>
+      <p>260px，顶部有用户栏，内容区带统计看板</p>
+    </div>
+  </div>
+</div>

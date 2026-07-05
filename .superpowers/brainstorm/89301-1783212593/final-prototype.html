@@ -1,0 +1,133 @@
+<h2>高保真原型：全深色管理面板</h2>
+<p class="subtitle">炭灰底 + 翠绿 accent + 细边框卡片</p>
+
+<div class="mockup">
+  <div class="mockup-header">设备管理页面最终效果</div>
+  <div class="mockup-body" style="padding:0;display:flex;min-height:420px;background:#0d0d0d">
+
+    <!-- Sidebar -->
+    <div style="width:220px;background:#141414;color:#fff;flex-shrink:0;display:flex;flex-direction:column;border-right:1px solid rgba(255,255,255,.06)">
+      <div style="height:52px;display:flex;align-items:center;padding:0 16px;border-bottom:1px solid rgba(255,255,255,.06)">
+        <span style="font-size:13px;font-weight:600;letter-spacing:.02em">PetCollar Admin</span>
+      </div>
+      <div style="flex:1;padding:10px 8px">
+        <div style="padding:8px 10px;border-radius:4px;margin-bottom:2px;background:rgba(34,197,94,.1);border-left:3px solid #22c55e;color:#fff;font-size:12px">📱 设备管理</div>
+        <div style="padding:8px 10px;border-radius:4px;margin-bottom:2px;color:rgba(255,255,255,.4);font-size:12px">🔔 告警管理</div>
+        <div style="padding:8px 10px;border-radius:4px;margin-bottom:2px;color:rgba(255,255,255,.4);font-size:12px">📍 围栏管理</div>
+        <div style="padding:8px 10px;border-radius:4px;margin-bottom:2px;color:rgba(255,255,255,.4);font-size:12px">📋 命令管理</div>
+        <div style="padding:8px 10px;border-radius:4px;margin-bottom:2px;color:rgba(255,255,255,.4);font-size:12px">🔄 OTA 管理</div>
+        <div style="padding:8px 10px;border-radius:4px;margin-bottom:2px;color:rgba(255,255,255,.4);font-size:12px">🔗 绑定会话</div>
+        <div style="padding:8px 10px;border-radius:4px;margin-bottom:2px;color:rgba(255,255,255,.4);font-size:12px">📝 审计日志</div>
+        <div style="padding:8px 10px;border-radius:4px;margin-bottom:2px;color:rgba(255,255,255,.4);font-size:12px">📊 数据分析</div>
+      </div>
+      <div style="padding:10px 12px;border-top:1px solid rgba(255,255,255,.06);color:rgba(255,255,255,.4);font-size:11px">
+        admin · 退出
+      </div>
+    </div>
+
+    <!-- Main -->
+    <div style="flex:1;background:#0d0d0d;display:flex;flex-direction:column">
+
+      <!-- Top bar -->
+      <div style="height:52px;padding:0 20px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,.06)">
+        <div style="font-size:15px;font-weight:500;color:#e5e5e5">设备管理</div>
+        <div style="background:#22c55e;color:#fff;border:none;border-radius:6px;padding:6px 14px;font-size:12px;font-weight:500">＋ 添加设备</div>
+      </div>
+
+      <!-- Content -->
+      <div style="flex:1;padding:20px">
+
+        <!-- Stats -->
+        <div style="display:flex;gap:12px;margin-bottom:20px">
+          <div style="flex:1;background:#141414;border-radius:8px;padding:14px 16px;border:1px solid rgba(255,255,255,.06)">
+            <div style="font-size:11px;color:rgba(255,255,255,.4);margin-bottom:4px">设备总数</div>
+            <div style="font-size:22px;font-weight:600;color:#e5e5e5">128</div>
+          </div>
+          <div style="flex:1;background:#141414;border-radius:8px;padding:14px 16px;border:1px solid rgba(255,255,255,.06)">
+            <div style="font-size:11px;color:rgba(255,255,255,.4);margin-bottom:4px">在线设备</div>
+            <div style="font-size:22px;font-weight:600;color:#22c55e">96</div>
+          </div>
+          <div style="flex:1;background:#141414;border-radius:8px;padding:14px 16px;border:1px solid rgba(255,255,255,.06)">
+            <div style="font-size:11px;color:rgba(255,255,255,.4);margin-bottom:4px">告警数</div>
+            <div style="font-size:22px;font-weight:600;color:#ef4444">7</div>
+          </div>
+        </div>
+
+        <!-- Table -->
+        <div style="background:#141414;border-radius:8px;border:1px solid rgba(255,255,255,.06);overflow:hidden">
+          <!-- Table header -->
+          <div style="display:flex;padding:10px 16px;border-bottom:1px solid rgba(255,255,255,.06);font-size:11px;color:rgba(255,255,255,.4);font-weight:500">
+            <div style="flex:2">设备 ID</div>
+            <div style="flex:1">创建时间</div>
+            <div style="flex:1">状态</div>
+            <div style="flex:1;text-align:right">操作</div>
+          </div>
+          <!-- Row 1 -->
+          <div style="display:flex;padding:12px 16px;border-bottom:1px solid rgba(255,255,255,.04);font-size:12px;color:#c5c5c5">
+            <div style="flex:2;font-family:monospace;font-size:11px">DEV-8A3F</div>
+            <div style="flex:1;color:rgba(255,255,255,.4)">2026-07-01</div>
+            <div style="flex:1"><span style="background:rgba(34,197,94,.1);color:#22c55e;padding:2px 8px;border-radius:4px;font-size:11px">在线</span></div>
+            <div style="flex:1;text-align:right;color:rgba(255,255,255,.3);font-size:11px">查看</div>
+          </div>
+          <!-- Row 2 -->
+          <div style="display:flex;padding:12px 16px;border-bottom:1px solid rgba(255,255,255,.04);font-size:12px;color:#c5c5c5">
+            <div style="flex:2;font-family:monospace;font-size:11px">DEV-B2C1</div>
+            <div style="flex:1;color:rgba(255,255,255,.4)">2026-06-28</div>
+            <div style="flex:1"><span style="background:rgba(239,68,68,.1);color:#ef4444;padding:2px 8px;border-radius:4px;font-size:11px">告警</span></div>
+            <div style="flex:1;text-align:right;color:rgba(255,255,255,.3);font-size:11px">查看</div>
+          </div>
+          <!-- Row 3 -->
+          <div style="display:flex;padding:12px 16px;font-size:12px;color:#c5c5c5">
+            <div style="flex:2;font-family:monospace;font-size:11px">DEV-C7E9</div>
+            <div style="flex:1;color:rgba(255,255,255,.4)">2026-06-25</div>
+            <div style="flex:1"><span style="background:rgba(255,255,255,.06);color:rgba(255,255,255,.4);padding:2px 8px;border-radius:4px;font-size:11px">离线</span></div>
+            <div style="flex:1;text-align:right;color:rgba(255,255,255,.3);font-size:11px">查看</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<h3 style="margin-top:20px">设计语言总结</h3>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+  <div style="background:#141414;border:1px solid rgba(255,255,255,.06);border-radius:8px;padding:14px">
+    <div style="color:#22c55e;font-size:11px;font-weight:600;margin-bottom:6px">🎨 颜色</div>
+    <div style="font-size:11px;color:rgba(255,255,255,.6);line-height:1.6">
+      侧边栏/卡片底: #141414<br>
+      页面底: #0d0d0d<br>
+      主文字: #e5e5e5<br>
+      弱文字: rgba(255,255,255,.4)<br>
+      边框: rgba(255,255,255,.06)<br>
+      Accent: #22c55e
+    </div>
+  </div>
+  <div style="background:#141414;border:1px solid rgba(255,255,255,.06);border-radius:8px;padding:14px">
+    <div style="color:#22c55e;font-size:11px;font-weight:600;margin-bottom:6px">📐 间距/圆角</div>
+    <div style="font-size:11px;color:rgba(255,255,255,.6);line-height:1.6">
+      内容区 padding: 20px<br>
+      卡片圆角: 8px<br>
+      卡片内边距: 14-16px<br>
+      表格行高: 42px(12px padding)<br>
+      侧边栏宽: 220px
+    </div>
+  </div>
+</div>
+
+<div class="options" style="margin-top:16px">
+  <div class="option" data-choice="approve" onclick="toggleSelect(this)" style="border-color:#22c55e">
+    <div class="letter" style="background:#22c55e">✓</div>
+    <div class="content">
+      <h3>效果没问题，开始实现</h3>
+      <p>确定了这个设计方向，开始写设计文档</p>
+    </div>
+  </div>
+  <div class="option" data-choice="tweak" onclick="toggleSelect(this)">
+    <div class="letter">✎</div>
+    <div class="content">
+      <h3>有一些细节要调</h3>
+      <p>告诉我还需要改什么</p>
+    </div>
+  </div>
+</div>

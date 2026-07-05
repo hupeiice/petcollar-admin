@@ -1,0 +1,64 @@
+<h2>侧边栏与色板风格</h2>
+<p class="subtitle">深色侧边栏 + 浅色内容区的几种配色变体</p>
+
+<div class="options">
+  <div class="option" data-choice="blue-deep" onclick="toggleSelect(this)">
+    <div class="letter">A</div>
+    <div class="content">
+      <h3>深蓝渐变</h3>
+      <div style="display:flex;gap:6px;margin:8px 0">
+        <div style="width:28px;height:28px;border-radius:6px;background:linear-gradient(135deg,#1a1d29,#141720)"></div>
+        <div style="width:28px;height:28px;border-radius:6px;background:#1890ff"></div>
+        <div style="width:28px;height:28px;border-radius:6px;background:#f0f2f5"></div>
+        <div style="width:28px;height:28px;border-radius:6px;background:#fff;border:1px solid #e8eaef"></div>
+      </div>
+      <p>经典 Ant Design 风格，侧边栏深色、主色蓝、内容区浅灰底白卡片</p>
+    </div>
+  </div>
+  <div class="option" data-choice="slate" onclick="toggleSelect(this)">
+    <div class="letter">B</div>
+    <div class="content">
+      <h3>石板灰</h3>
+      <div style="display:flex;gap:6px;margin:8px 0">
+        <div style="width:28px;height:28px;border-radius:6px;background:linear-gradient(135deg,#1e293b,#0f172a)"></div>
+        <div style="width:28px;height:28px;border-radius:6px;background:#3b82f6"></div>
+        <div style="width:28px;height:28px;border-radius:6px;background:#f1f5f9"></div>
+        <div style="width:28px;height:28px;border-radius:6px;background:#fff;border:1px solid #e2e8f0"></div>
+      </div>
+      <p>Tailwind 风格，侧边栏深石板、主色蓝、卡片圆角更大（10px）、阴影更柔和</p>
+    </div>
+  </div>
+  <div class="option" data-choice="dark-purple" onclick="toggleSelect(this)">
+    <div class="letter">C</div>
+    <div class="content">
+      <h3>深紫黑</h3>
+      <div style="display:flex;gap:6px;margin:8px 0">
+        <div style="width:28px;height:28px;border-radius:6px;background:linear-gradient(135deg,#1c1c2e,#12121e)"></div>
+        <div style="width:28px;height:28px;border-radius:6px;background:#6366f1"></div>
+        <div style="width:28px;height:28px;border-radius:6px;background:#f8fafc"></div>
+        <div style="width:28px;height:28px;border-radius:6px;background:#fff;border:1px solid #e2e8f0"></div>
+      </div>
+      <p>偏冷色调，侧边近黑色带紫调、主色靛蓝，现代感强</p>
+    </div>
+  </div>
+</div>
+
+<h3 style="margin-top:24px">侧边栏菜单样式</h3>
+<div class="split">
+  <div class="mockup" style="flex:1">
+    <div class="mockup-header">带活跃指示条</div>
+    <div class="mockup-body" style="padding:12px;min-height:200px;background:linear-gradient(180deg,#1a1d29,#141720)">
+      <div style="padding:8px 12px;border-radius:6px;margin-bottom:4px;background:rgba(24,144,255,.12);border-left:3px solid #1890ff;color:#fff">📱 设备管理</div>
+      <div style="padding:8px 12px;border-radius:6px;margin-bottom:4px;color:rgba(255,255,255,.5)">🔔 告警管理</div>
+      <div style="padding:8px 12px;border-radius:6px;margin-bottom:4px;color:rgba(255,255,255,.5)">📍 围栏管理</div>
+    </div>
+  </div>
+  <div class="mockup" style="flex:1">
+    <div class="mockup-header">纯背景高亮</div>
+    <div class="mockup-body" style="padding:12px;min-height:200px;background:linear-gradient(180deg,#1a1d29,#141720)">
+      <div style="padding:8px 12px;border-radius:6px;margin-bottom:4px;background:rgba(255,255,255,.08);color:#fff;font-weight:500">📱 设备管理</div>
+      <div style="padding:8px 12px;border-radius:6px;margin-bottom:4px;color:rgba(255,255,255,.5)">🔔 告警管理</div>
+      <div style="padding:8px 12px;border-radius:6px;margin-bottom:4px;color:rgba(255,255,255,.5)">📍 围栏管理</div>
+    </div>
+  </div>
+</div>
