@@ -20,10 +20,17 @@ async function refreshToken(): Promise<boolean> {
             body: JSON.stringify({ refreshToken: rt }),
         });
         if (!res.ok) return false;
-        const body: ApiResponse<{ token: string }> = await res.json();
-        if (body.code !== 'SUCCESS') return false;
-        localStorage.setItem('admin_token', body.data.token);
-        return true;
+        const refreshBody = await res.json();
+        // 后端 writeAPISuccess 直接返回数据对象
+        if (refreshBody.token) {
+            localStorage.setItem('admin_token', refreshBody.token);
+            return true;
+        }
+        if (refreshBody.code === 'SUCCESS' && refreshBody.data?.token) {
+            localStorage.setItem('admin_token', refreshBody.data.token);
+            return true;
+        }
+        return false;
     } catch {
         return false;
     }
@@ -69,7 +76,12 @@ export async function request<T>(
         }
     }
 
-    const body: ApiResponse<T> = await res.json();
+    const body = await res.json();
+
+    // 后端 writeAPISuccess 直接返回数据对象，没有 {code, data} 信封
+    if (body.code === undefined) {
+        return body as T;
+    }
 
     if (body.code !== 'SUCCESS') {
         message.error(body.message ?? '操作失败');
